@@ -158,8 +158,10 @@ Every post effect type, including the 25 bundled ones, is a JSON file plus GLSL 
 | Type definition | `assets/<ns>/post_effects/<path>.json` → type id `<ns>:<path>` |
 | Shaders | `assets/<ns>/shaders/<any>/<name>.fsh` (and `.vsh`), id `<ns>:<any>/<name>` |
 | Shared include | `#include <lootbeamsup:post_effect.glsl>` |
-| Display name | lang key `lootbeamsup.postEffect.type.<ns>.<path>` (otherwise the JSON `name`) |
-| Parameter label / tooltip | `lootbeamsup.postEffect.<ns>.<path>.<parameter>` / `….<parameter>.description` |
+| Display name | lang key `<ns>.postEffect.<path>` (otherwise the JSON `name`) |
+| Parameter label / tooltip | `<ns>.postEffect.<path>.<parameter>` / `….<parameter>.description` |
+
+The keys start with your effect's own namespace: `mypack:tint_pulse` uses `mypack.postEffect.tint_pulse`.
 
 ### JSON format
 
@@ -303,9 +305,9 @@ void main() {
 
 ```json
 {
-  "lootbeamsup.postEffect.type.mypack.tint_pulse": "Tint pulse",
-  "lootbeamsup.postEffect.mypack.tint_pulse.speed": "Pulses per second",
-  "lootbeamsup.postEffect.mypack.tint_pulse.strength": "Strength"
+  "mypack.postEffect.tint_pulse": "Tint pulse",
+  "mypack.postEffect.tint_pulse.speed": "Pulses per second",
+  "mypack.postEffect.tint_pulse.strength": "Strength"
 }
 ```
 
