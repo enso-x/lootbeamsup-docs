@@ -30,7 +30,7 @@ LootBeamsUp menu → **Compatibility** (hint: *Sodium, Iris, packs*). It shows w
 Without any renderer mod it says *No renderer mods found: LootBeamsUp renders on top of vanilla.*
 
 <!-- SHOT: compat-screen-iris -->
-![The Compatibility screen with Sodium and an Iris shader pack](https://raw.githubusercontent.com/enso-x/lootbeamsup-docs/main/images/compat-screen-iris.png)
+![The Compatibility screen with Sodium and Iris installed (no shader pack selected): both report Works](https://raw.githubusercontent.com/enso-x/lootbeamsup-docs/main/images/compat-screen-iris.png)
 
 ## Sodium
 
