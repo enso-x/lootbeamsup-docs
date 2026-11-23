@@ -28,7 +28,7 @@ Effects from the mod or a resource pack open in a **read-only viewer** instead
 - **Effect name** field and the save button at the bottom. Saving under a new
   name writes a new effect and keeps the old one ("Save As"). Saving over an
   existing name asks **Overwrite effect**. Bundled effect names cannot be used.
-  <!-- VERIFY: save button label/icon in the editor footer -->
+  The save button is the green one with a disk; the red **×** closes without saving.
 
 Saving validates the graph, captures a thumbnail and returns to Effects. A new
 or copied effect stays **disabled** until you switch it on in [Effects](Effects).
@@ -116,8 +116,9 @@ Enabled gate condition; otherwise the graph is rejected.
 - **Inline fields**: Target, Condition and Pick edit their **Name**, **Type** and
   parameters right on the node. One check per node.
 - **Pencil icon**: opens the full settings of a visual node (Beam, Light,
-  emitter…). Keep your changes with the save button, or discard them with the
-  close button, then you are back on the graph. <!-- VERIFY: button names in the node settings view -->
+  emitter…). The node's name is in the field at the bottom; keep your
+  changes with the green save button, or discard them with the red **×**, then
+  you are back on the graph. Hover a setting's name for its description and id.
 - **Delete a node**: select it and press **Delete**, or right click it → red
   trash. Base Configuration and Effect Output cannot be deleted.
 - **Select several**: **Shift+click** nodes. **Ctrl+C** / **Ctrl+V** copy and paste
@@ -150,7 +151,7 @@ in the effect file (`selectors`). Choose it in the **Selector** dropdown
 ("Select a saved selector"). Saved selectors come from imported or older files
 and node-group templates; new rules are normally built with Target nodes and
 AND/OR/NOT. A file can hold up to 128 saved selectors.
-<!-- VERIFY: there is no in-game button to create a new saved selector -->
+
 
 ## Node groups
 
@@ -163,8 +164,9 @@ Frames that keep related nodes together.
    edge or corner to resize it (nodes stay put; membership is recalculated).
 3. Click the small colour square in the bottom left corner to change its
    **Group color**.
-4. Right click the frame for **Rename group**, **Save group to palette** and
-   **Delete group and its nodes** (red).
+4. Right click the frame: a radial menu opens with a pencil (**Rename group**),
+   a floppy disk (**Save group to palette**) and a red trash can (**Delete group
+   and its nodes**). Hover an icon to see its name.
 5. Select the frame and press **Delete** to remove the frame **and its nodes**.
 
 Moving a node out of a frame releases it; dropping it on another frame moves

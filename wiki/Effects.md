@@ -103,12 +103,11 @@ All built-in effects ship **disabled**. Copy one to start your own.
 | Effect | Notes |
 |---|---|
 | **Basic** | The template for new effects and for the Global graph: beam, light, soft bloom, particles and trails, gated by ground and rarity. |
-| **Chunky Flames** | A full look (beam, light, particles, trail, bloom) with the same Targets as Basic. |
-| **Droplight** | Same structure as Chunky Flames, different look. |
-| **Powerful** | Same structure as Chunky Flames, different look. |
-| **Vanilla Plus** | Only Base Configuration with Target **All items**: no beam or particles, just LootBeamsUp's item and nametag settings. <!-- VERIFY: what Vanilla Plus visibly does --> |
+| **Chunky Flames** | A golden beam with big flame-like particles around the item; same Targets as Basic. |
+| **Droplight** | A wide, bright beam in the item's colour that glows on the ground around it. |
+| **Powerful** | A thin, tall, sharp beam. |
+| **Vanilla Plus** | Only Base Configuration with Target **All items**: no beam or particles, just LootBeamsUp's item and nametag settings. |
 
-<!-- VERIFY: one-line description of how Chunky Flames, Droplight and Powerful look -->
 
 ## Load meter
 

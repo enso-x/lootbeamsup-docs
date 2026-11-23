@@ -60,7 +60,7 @@ Data checks add **Exists**. Text checks use **== (Equals)**, **Contains**,
 | **Lore** | **Mode** (**Any line** / **Entire text**), **Comparison**, **Value**, **Case sensitive** | The item's lore lines. | Any line Starts with "Cursed" |
 | **Custom data** | **Data path**, **Comparison**, **Value** | A value in the item's custom data. | `quality` >= 3 |
 | **NBT data** | same as Custom data | Same as Custom data (old name). | `lootbeamsup_config` Exists |
-| **Data components** | **Data path**, **Comparison**, **Value** | Any data component of the item. | `minecraft:damage` > 100 <!-- VERIFY: component path syntax example --> |
+| **Data components** | **Data path**, **Comparison**, **Value** | Any data component of the item. | `minecraft:damage` > 100 (a dotted path goes into nested data: `minecraft:custom_data.Glitch`; start with `/` for a JSON pointer when a key itself contains a dot) |
 | **Custom model data** | **Value kind** (**Numbers**, **Flags**, **Strings**, **Colors**), **Index (from 0)**, **Comparison**, **Value** | One entry of the custom model data component. | Strings, index 0, == "ruby" |
 | **Legacy selector** | **Value** (selector text) | One selector in the old item-group syntax (`@mod`, `$tag`, `!rarity`, `%name`, `+`, `~`…). | `@mekanism+!rare` |
 | **Saved selector** | **Selector** | A named rule stored in the effect file. See [Graph Editor](Graph-Editor#saved-selectors). | – |
@@ -99,14 +99,16 @@ fractions within ±16. `[0, -0.01, 0]` reads the block just below the feet
 **Block properties** must all match (e.g. `waterlogged = true`). With several
 blocks chosen, any of them matches. Unloaded chunks are UNKNOWN.
 
-**Choosing blocks** (the **Choose blocks** button):
+**Choosing blocks**: click the **Value** field ("Selected blocks: N") of a
+Block at position condition. A picker opens:
 
-1. Type in **Search** to filter; switch pages to browse.
+1. Type in the search field to filter; the number on the right counts the
+   matches. Switch pages with the arrows at the bottom.
 2. Click blocks to add them; they appear under **Chosen** (click one there to
-   remove it, "Click to remove"). Selection is kept across searches and pages.
-3. The dropdown above the grid also lists blocks **Without item** (like fire or
-   portal blocks); they are drawn flat.
-4. The trash button (**Clear selected blocks**) empties the selection.
+   remove it). Selection is kept across searches and pages.
+3. Blocks that have no item (like fire or portal blocks) follow the others
+   under a **Without item** heading in the same grid; they are drawn flat.
+4. The red trash button next to **Done** empties the selection.
 5. Press **Done** to apply (an empty selection is allowed and matches nothing).
 
 With **Match a tag** on, a single tag dropdown replaces the picker.
@@ -124,7 +126,6 @@ With **Match a tag** on, a single tag dropdown replaces the picker.
 Slot numbers (vanilla inventory index): 0–8 hotbar, 9–35 storage, 36–39 boots to
 helmet, 40 off hand, 41 body, 42 saddle. For **other** players only their hands and
 worn equipment are known; everything else is UNKNOWN.
-<!-- VERIFY: slot numbering on 1.21.11 / 26.1 / 26.2 (doc states it for 26.3) -->
 
 These checks are useful for **Player Post Effects**: e.g. an outline on the player
 while they hold the item in the off hand.

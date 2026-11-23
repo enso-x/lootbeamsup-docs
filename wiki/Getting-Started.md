@@ -56,7 +56,6 @@ Goal: diamonds get the *Droplight* look; everything else keeps the Global look.
    **Rarity gate** (Uncommon and higher, Rare and higher). A diamond is Common,
    so it shows the beam and light only. To give it particles too, delete those
    Gates and wire the emitters straight into **Particle Emitters []**.
-   <!-- VERIFY: Droplight's Rarity gates sit between the emitters and Effect Output -->
 6. Optional: rename the effect in the **Effect name** field. Then save. The
    editor captures a thumbnail for the card and returns to Effects.
 7. Switch **Enabled:** on for your card.

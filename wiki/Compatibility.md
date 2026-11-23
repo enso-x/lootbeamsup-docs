@@ -62,7 +62,7 @@ Minecraft 26.3's **Improved Transparency** video option (which replaced Fabulous
 
 ## Experimental Vulkan renderer
 
-LootBeamsUp works on Minecraft 26.3's experimental Vulkan renderer; it was tested on an NVIDIA GPU. Other GPUs and drivers are less tested. Shader packs do not run there (see above). If something draws wrong on Vulkan, compare with the default OpenGL renderer and report both. <!-- VERIFY: Vulkan tested on other GPU vendors since 5.2.1? -->
+LootBeamsUp works on Minecraft 26.3's experimental Vulkan renderer; it was tested on an NVIDIA GPU. Other GPUs and drivers are less tested. Shader packs do not run there (see above). If something draws wrong on Vulkan, compare with the default OpenGL renderer and report both.
 
 ## Resource packs with shaders
 

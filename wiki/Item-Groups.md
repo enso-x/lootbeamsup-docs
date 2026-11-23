@@ -38,6 +38,12 @@ of yours with the same ID replaces the pack's group.
 <!-- SHOT: item-group-editor -->
 ![The item group editor with rule, member list and item browser](https://raw.githubusercontent.com/enso-x/lootbeamsup-docs/main/images/item-group-editor.png)
 
+The rule field runs along the top. Below it, the group's items are on the left
+and the item browser (with its own search) is on the right. The middle column
+holds the name field, the red trash (remove), the **<<<** button (add the items
+selected in the browser), cancel (red **×**) and save (green disk). Hover any
+button for its full name.
+
 1. Type a name in **Item group**. The toggle at the right edge of the field is
    **Show group name in tooltips**.
 2. Optionally type a rule in **Rule: selectors, comma-separated (hover for
@@ -65,12 +71,12 @@ Inside one selector, `+` means "and also" and `~` means "not".
 | `!rarity` | vanilla rarity: common, uncommon, rare, epic | `!epic` |
 | `%name` | name text | `%Netherite` |
 | `^text` | tooltip text | `^Unbreakable` |
-| `&nbt` | NBT / component data | <!-- VERIFY: example of & selector --> |
+| `&key=value` | NBT / data component value; also `!=`, `>` and `<` for numbers. A key without a namespace also tries `minecraft:` | `&damage>100` |
 | `#RRGGBB` | name colour | `#FFAA00` |
 | `*` | every item | `*` |
 
 Example: `%Netherite, $minecraft:swords+!epic` – everything named "Netherite",
-plus epic swords. <!-- VERIFY: "+!epic" means rarity epic, not "not epic" -->
+plus epic swords (`+!epic` adds "and rarity is epic"; "not epic" would be `+~!epic`).
 
 ## Tooltip label and shimmer
 

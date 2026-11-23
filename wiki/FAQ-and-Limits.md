@@ -82,7 +82,7 @@ estimate. With many dropped items:
 - Choosing an effect by file name or by the item you hold in the off hand.
 - Editing a pack's effect or group in place (copy it instead).
 - Creating new **Block pattern** checks (old ones still work) or new saved
-  selectors from the editor. <!-- VERIFY: no in-game way to author saved selectors -->
+  selectors from the editor.
 
 ## Upgrading from 5.2
 

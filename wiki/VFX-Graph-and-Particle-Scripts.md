@@ -18,7 +18,7 @@ A beam's **Beam Appearance** can be **Animated effect**. Then **Animated Effect*
 | **Effect graph** (`effectGraph` inside the animated-effect JSON) | once per frame per effect instance | each part's position, rotation, scale, size, colours, alpha, visibility and four material fields |
 | **Material graph** (`assets/<ns>/vfx_materials/<path>.json`) | compiled into a shader on F3+T | per-vertex offset, surface colour, emission, alpha and alpha clip |
 
-The bundled examples live in `assets/lootbeamsup/animated_effects/examples/`: `droplight_like`, `ground_effect_like`, `lightning_sphere`, `loot_beam_like`, `static_ground`, `tornado_beta`.
+The bundled examples live in `assets/lootbeamsup/animated_effects/examples/`: `droplight_like`, `plane_effect_like`, `lightning_sphere`, `loot_beam_like`, `static_plane`, `tornado_beta`.
 
 It is a beta: there are no particle contexts, GPU spawning, subgraphs or custom function nodes, and a material has exactly four float fields.
 
@@ -100,7 +100,7 @@ assets/lootbeamsup/particles/scripts/sparkle.exl      → listed as "sparkle"
 assets/lootbeamsup/particles/scripts/lib/mymath.exl   → module, require("mymath")
 ```
 
-- Put scripts in the `lootbeamsup` namespace. Effects store only the script name (`"script": "sparkle"`), which is resolved in that namespace. <!-- VERIFY: scripts in other namespaces are discovered but an effect saves only the last path part, so they cannot be referenced reliably -->
+- Put scripts in the `lootbeamsup` namespace. Effects store only the script name (`"script": "sparkle"`), which is resolved in that namespace.
 - Extensions: `.exl`, `.exlua`, `.luex` (ExLua syntax) or `.lua` (plain Lua 5.2). Within one pack `.exl` wins over the others; a higher-priority pack wins over a lower one whatever the extension.
 - Modules in `particles/scripts/lib/` load with `require("name")` (or `require("lib.name")`). Bundled modules: `color`, `easing`, `geom`, `mathx`, `noise3d`, `rng`, `spline`, `utils`, `vec3`.
 

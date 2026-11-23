@@ -83,7 +83,7 @@ Every card in **Effects** shows **Load:** with a segmented meter, estimated from
 
 ### Many items
 
-5.5.0 made many items on screen much cheaper: the default particle script runs in Java, script arguments are filled once per tick, particle and trail drawing allocate nothing per vertex, trail meshes are built in parallel, and soft bloom adds all its levels in one pass. On the author's machine, 64 items with the heaviest bundled effect run at about 27 FPS, compared with about 4 FPS before 5.5.0. <!-- VERIFY: 27 FPS / 4 FPS figures and which effect was "the heaviest" -->
+5.5.0 made many items on screen much cheaper: the default particle script runs in Java, script arguments are filled once per tick, particle and trail drawing allocate nothing per vertex, trail meshes are built in parallel, and soft bloom adds all its levels in one pass. On the author's machine, 64 items with the heaviest bundled effect run at about 27 FPS, compared with about 4 FPS before 5.5.0.
 
 ### Tips
 

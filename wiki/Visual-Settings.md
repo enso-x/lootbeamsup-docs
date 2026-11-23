@@ -128,7 +128,7 @@ Light is one of the more expensive parts: a frame with any light captures the te
 
 ## Plane and object effects
 
-**Plane Effect** (category "Plane Effect", JSON key `groundEffect`) draws a textured glow on the ground under the item: **Glow Texture**, **Plane Effect Color** (beam or custom), **Glow Radius** (default pulses 0.625 → 0.5 → 0.625 blocks), **Glow Opacity** (default pulses 1 → 0.8 → 1), **Glow Y Offset**, **Glow Shader**, **Use Glow Gradient** with **Gradient Start** / **Gradient End**, **Rotate Glow Texture**, **Rotate Clockwise**, **Glow Rotation Speed**, **Smooth Glow Radius**, **Smooth Glow Opacity**, **Distance Scales Radius**, **Distance Scales Opacity**, **Follow Item Position**, **Follow Item Rotation**.
+**Plane Effect** (category "Plane Effect", JSON key `planeEffect`) draws a textured glow on the ground under the item: **Glow Texture**, **Plane Effect Color** (beam or custom), **Glow Radius** (default pulses 0.625 → 0.5 → 0.625 blocks), **Glow Opacity** (default pulses 1 → 0.8 → 1), **Glow Y Offset**, **Glow Shader**, **Use Glow Gradient** with **Gradient Start** / **Gradient End**, **Rotate Glow Texture**, **Rotate Clockwise**, **Glow Rotation Speed**, **Smooth Glow Radius**, **Smooth Glow Opacity**, **Distance Scales Radius**, **Distance Scales Opacity**, **Follow Item Position**, **Follow Item Rotation**.
 
 **Object Effect** (category "Object Effect") draws a spinning OBJ model: **Object Model**, **Object Model Scale**, **Object Y Offset**, **Object Color**, **Use Cosmic Object**, **Object Render Mode** (outline, filled faces or both; default outline), **Object Model Line Width** (default 2), **Object X/Y/Z rotation Speed** (defaults 1.3 / 1.0 / 0.7).
 

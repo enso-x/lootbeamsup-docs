@@ -102,9 +102,14 @@ An effect applies only to items matched by the **Targets** wired into Effect Out
 }
 ```
 
-Port ids you will need: Effect Output takes `targets`, `baseConfiguration`, `beam`, `light`, `dropSound`, `objectEffects`, `planeEffects`, `particleEmitters`, `itemPostEffects`, `playerPostEffects`, `condition`. A Post Effect node's output is `postEffect`, and the post-effect input of Beam, Plane Effect, Object Effect, Particle Emitter and Trail nodes is also `postEffect`. Gates use `effects` (in and out) and `condition`; AND/OR/NOT use `inputs` and output `boolean`; Targets output `target`; Conditions output `boolean`. The node settings use the JSON names from the [Visual Settings](Visual-Settings) categories (`height`, `useStaticColor`, …). When in doubt, build the graph in game and copy the saved file. <!-- VERIFY: load the minimal diamond_glow example in game -->
+Port ids you will need: Effect Output takes `targets`, `baseConfiguration`, `beam`, `light`, `dropSound`, `objectEffects`, `planeEffects`, `particleEmitters`, `itemPostEffects`, `playerPostEffects`, `condition`. A Post Effect node's output is `postEffect`, and the post-effect input of Beam, Plane Effect, Object Effect, Particle Emitter and Trail nodes is also `postEffect`. Gates use `effects` (in and out) and `condition`; AND/OR/NOT use `inputs` and output `boolean`; Targets output `target`; Conditions output `boolean`. The node settings use the JSON names from the [Visual Settings](Visual-Settings) categories (`height`, `useStaticColor`, …). When in doubt, build the graph in game and copy the saved file.
 
 ### How pack effects behave in game
+
+If a player already has an effect for the same items (for example their own copy targeting diamonds),
+the usual rule picks one: **Important** first, then the more specific Target, then the order in the
+list. A pack effect with an equally specific Target loses to one placed higher; the player can move
+it up or mark it Important. Use the [Effect Debugger](Effect-Debugger) to see why.
 
 - Each pack's file is its own effect, identified as `pack:<pack id>/<namespace>:<path>`. A pack that ships `assets/lootbeamsup/data/effects/basic.json` adds a second "Basic" (its card names the pack); it never replaces the mod's effect or another pack's.
 - Pack effects are **read-only**: the card shows a lock, **Graph** opens a read-only viewer, and there is no Delete. **Copy** makes an editable copy in `config/lootbeamsup/effects/`, saved **disabled**; enable it when ready.
@@ -252,6 +257,7 @@ The include declares one uniform block:
 | `PassValues[2]` | the pass's `values` (`lootPassValue(i)`) |
 | `InvViewProjection`, `AnchorRelative`, `SubjectOrigin`, `WorldPhase` | world-space reconstruction, item position relative to the camera, a stable per-subject seed, camera position modulo 256 |
 | `EffectTint` | **Effect color** RGBA (white for types without `color`) |
+| `EffectTintMode` | `x` is 1 when the player chose **Custom color**, 0 for **Inherit color** (then `EffectTint` holds the beam colour; a shader may use the subject's own colour instead, as Outline does) |
 
 Helpers: `lootLinearDepth`, `lootBlocksFromAnchor`, `lootUvFromBlocks`, `lootSphereFrontMask`, `lootHash`, `lootNoise`, `lootHue`, `lootBeamTransmission`, `lootBeamOver`. Without an item (a trail-only job) the anchor is `(0.5, 0.5, 0, 0)` and `perInstance` types do not run.
 
@@ -311,10 +317,10 @@ void main() {
 }
 ```
 
-Press F3+T, add a Post Effect node, choose **Tint pulse** and wire it into **Item Post Effects []**. <!-- VERIFY: test tint_pulse example in game on 26.3 -->
+Press F3+T, add a Post Effect node, choose **Tint pulse** and wire it into **Item Post Effects []**.
 
 <!-- SHOT: pack-post-effect-type -->
-![A pack post effect type in the Effect Type list of a Post Effect node](https://raw.githubusercontent.com/enso-x/lootbeamsup-docs/main/images/pack-post-effect-type.png)
+![The example Tint pulse from a pack: its name and parameter labels come from the pack's lang file; the preview shows the item tinted](https://raw.githubusercontent.com/enso-x/lootbeamsup-docs/main/images/pack-post-effect-type.png)
 
 ### Shader format (Minecraft 26.3)
 
@@ -324,9 +330,9 @@ Minecraft 26.3 changed the shader dialect. Shaders in packs for 26.3 must:
 - use `#include <namespace:file.glsl>` instead of `#moj_import`;
 - put `layout(location = N)` on every `in` and `out` variable.
 
-The same shader for older Minecraft versions uses `#version 150`, `#moj_import <lootbeamsup:post_effect.glsl>` and plain `in`/`out`. A pack that targets both needs two shader sets (for example two packs, or pack overlays). <!-- VERIFY: which 5.5.0 post-effect features (EffectTint, itemHistory, sceneBeforeBeams, beamPostLight, endPortal) exist on the 1.21.11 / 26.1 / 26.2 builds -->
+The same shader for older Minecraft versions uses `#version 150`, `#moj_import <lootbeamsup:post_effect.glsl>` and plain `in`/`out`. A pack that targets both needs two shader sets (for example two packs, or pack overlays).
 
-Be careful: a shader file under `assets/*/shaders/` whose `#include` cannot be resolved can make the game's whole shader reload fail. Keep includes to files you ship or to `lootbeamsup:` and `minecraft:` includes. <!-- VERIFY: exact failure mode of a broken include in a pack shader on 26.3 -->
+Be careful: a shader file under `assets/*/shaders/` whose `#include` cannot be resolved can make the game's whole shader reload fail. Keep includes to files you ship or to `lootbeamsup:` and `minecraft:` includes.
 
 ## VFX materials and animated effects
 

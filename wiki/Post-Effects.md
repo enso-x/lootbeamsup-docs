@@ -26,7 +26,7 @@ LootBeamsUp 5.5.0 ships 25 post effect types. Resource packs can add more; see [
 - **Player Post Effects []** needs a true Condition: either on the Effect Output, or a Gate on the wire. A player effect from a dropped item needs both the ground check and the Gate to pass. See [Conditions](Conditions).
 
 <!-- SHOT: post-effect-node-wiring -->
-![A Post Effect node wired into Item Post Effects](https://raw.githubusercontent.com/enso-x/lootbeamsup-docs/main/images/post-effect-node-wiring.png)
+![One Post Effect node (soft bloom) wired into both the Beam's and the Trail's Post Effects []: one node can feed several subjects](https://raw.githubusercontent.com/enso-x/lootbeamsup-docs/main/images/post-effect-node-wiring.png)
 
 ### Example: a player afterimage while holding a diamond
 
@@ -41,7 +41,7 @@ For a backpack trigger use **Item in inventory** instead; for "a diamond lies wi
 
 Types marked "colour" in the catalogue show an **Effect color** control: *Choose the beam color or a custom tint and adjust its opacity.*
 
-- **Beam color**: follows the item's beam colour, shimmer included. On a player effect it uses the item that triggered the condition.
+- **Inherit color**: follows the item's beam colour, shimmer included. On a player effect it uses the item that triggered the condition.
 - **Custom color**: a fixed tint.
 - Opacity scales the whole effect.
 
@@ -62,7 +62,7 @@ Defaults are shown first, ranges in brackets. "Per item" types centre on each it
 | **Heat haze** (`heat_haze`) — per item | A column of rising hot air that ripples the scene. | **Radius** 0.6 blocks, **Height** 2.5 blocks (0.2–16), **Strength** 0.06 (0–0.5), **Frequency** 3, **Speed** 1.2, **Height Offset** 0, **Occlusion** on |
 | **Glitch** (`glitch`) | Digital corruption of the subject: torn bands, RGB split, scanlines, thrown copies; idles low and bursts. | **Intensity** 70 %, **Block Size** 0.1 blocks, **Tear Distance** 0.6 (0–4), **Speed** 12/s (0.5–60), **RGB Split** 0.04, **Scanlines** 30 %, **Burst Share** 30 %, **Silhouette Spread** 4 px |
 | **Prismatic aura** (`prismatic_aura`) | Rainbow glow around the silhouette, flowing around the item. | **Intensity** 1.6 (0–8), **Spread** 10 px (1–64), **Hue Speed** 0.15 (−2–2), **Rainbows Around** 1 (0–6), **Saturation** 85 %, **Shimmer** 50 % |
-| **Outline** (`outline`) | Soft outline outside the item's silhouette, in the item's colour. Respects walls: a hidden item has no outline. Replaces the old item glow. | **Width** 3 px (1–32), **Opacity** 100 %, **Hardness** 30 % (0–95 %), **Depth Tolerance** 0.75 blocks (0–4), **Beam Occlusion** 100 % |
+| **Outline** (`outline`) — colour | Soft outline outside the item's silhouette, in the **Effect color** (beam colour or a custom one). Respects walls: a hidden item has no outline. Replaces the old item glow. | **Width** 3 px (1–32), **Opacity** 100 %, **Hardness** 30 % (0–95 %), **Depth Tolerance** 0.75 blocks (0–4), **Beam Occlusion** 100 % |
 | **Surface echo** (`surface_echo`) — per item | A spherical pulse expands and traces floors, steps and walls; optional dimming and grid. | **Maximum wave radius (blocks)** 4 (0.25–12), **Pulse period (s)** 2.5, **Wave width (blocks)** 0.12, **Intensity** 0.9, **Hue** 184°, **Dim ahead of the wave** off, **Background dimming** 65 %, **Show grid inside the wave** off, **Grid spacing (blocks)** 0.5, **Vertical offset (blocks)** 0 |
 | **Liquid merge** (`liquid_merge`) | Nearby silhouettes join with liquid bridges that bend the background. | **Merge radius (px)** 12 (1–32), **Density threshold** 0.17, **Opacity** 92 %, **Rim highlight** 66 %, **Flow speed** 1 (0–3), **Refraction strength** 0.75 (0–2) |
 | **Color drain** (`color_drain`) — per item | Desaturates the world around the item; the subject keeps its colour. | **Radius (blocks)** 2.6 (0.25–12), **Desaturation** 100 %, **Edge softness** 50 % |
@@ -86,7 +86,7 @@ All ids are in the `lootbeamsup` namespace, for example `lootbeamsup:gravitation
 <!-- SHOT: pe-gravitational-lens -->
 ![Gravitational lens](https://raw.githubusercontent.com/enso-x/lootbeamsup-docs/main/images/pe-gravitational-lens.png)
 <!-- SHOT: pe-outline -->
-![Outline](https://raw.githubusercontent.com/enso-x/lootbeamsup-docs/main/images/pe-outline.png)
+![Outline settings with a custom Effect color, and the orange outline around the diamond in the preview](https://raw.githubusercontent.com/enso-x/lootbeamsup-docs/main/images/pe-outline.png)
 <!-- SHOT: pe-glass-fracture -->
 ![Glass fracture](https://raw.githubusercontent.com/enso-x/lootbeamsup-docs/main/images/pe-glass-fracture.png)
 <!-- SHOT: pe-temporal-echo-hue -->

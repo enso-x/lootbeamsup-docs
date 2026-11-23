@@ -9,7 +9,7 @@ others lost or do not match.
 | Way | What it shows |
 |---|---|
 | Key **Inspect the held item's effects** (unbound by default; set it in *Options → Controls → Key Binds*) | All candidates for the held item |
-| Menu → **Effects** → **Resolver debugger** (toolbar) | All candidates for the held item |
+| Menu → **Effects** → bug icon in the header, right side (**Resolver debugger**) | All candidates for the held item |
 | Bug icon (**Inspect in Debug**) on an effect card | Opens straight on that effect |
 
 The debugger looks at the item in your **main hand**, or the **off hand** when

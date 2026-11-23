@@ -81,7 +81,7 @@ A setting id is `<category>.<field>`. The editor shows it in brackets at the end
 |---|---|---|
 | `beam` | Beam node | `beam.height`, `beam.radius`, `beam.alpha`, `beam.renderDistance`, `beam.requireOnGround`, `beam.appearance`, `beam.colorShimmer` |
 | `light` | Light node | `light.radius`, `light.intensity`, `light.type` |
-| `groundEffect` | **all** plane effects | `groundEffect.radius`, `groundEffect.alpha` |
+| `planeEffect` | **all** plane effects | `planeEffect.radius`, `planeEffect.alpha` |
 | `objectEffect` | **all** object effects | `objectEffect.scale`, `objectEffect.renderMode` |
 | `particles` | **all** particle emitters | `particles.count`, `particles.lifetime`, `particles.size` |
 | `trails` | the trails of **all** emitters | `trails.width`, `trails.lengthBlocks`, `trails.chance` |
@@ -130,7 +130,7 @@ Not covered by `fields`: parameters of animated effects and settings of VFX grap
 { "formatVersion": 1, "fields": { "beam.blending": { "value": "additive" } } }
 ```
 
-Write choices the way effect files store them (`"colored"`, `"additive"`, `"translucent"` for blending). <!-- VERIFY: forced enum value "additive" is accepted by the rules parser -->
+Write choices the way effect files store them (`"colored"`, `"additive"`, `"translucent"` for blending).
 
 ## Several packs
 
