@@ -9,9 +9,16 @@ of check types:
   into a **Gate**, or into Effect Output's **Enabled gate**).
 
 Choose the check in the node's **Type** dropdown; its fields appear below.
+The checks are grouped into **Item**, **Data**, **World** and **Block**: hover a
+category (or press **→**) and its checks open in a submenu next to the list;
+**←** or **Esc** goes back. **Saved selector** sits on its own at the top level.
+Mods that use the [Addon API](Addon-API) add their own categories below a
+dotted rule.
 Combine checks with separate **AND**, **OR** and **NOT** nodes
 ("One check per node. Connect separate AND, OR or NOT nodes to combine checks.").
-Long dropdowns become a search field when you type.
+Long dropdowns become a search field when you type. In the Type menu the
+search covers every category, and results show their path, for example
+`Item › Rarity`.
 
 <!-- SHOT: condition-node-fields -->
 ![A Condition node set to Block at position with its fields](https://raw.githubusercontent.com/enso-x/lootbeamsup-docs/main/images/condition-node-fields.png)
@@ -129,6 +136,14 @@ worn equipment are known; everything else is UNKNOWN.
 
 These checks are useful for **Player Post Effects**: e.g. an outline on the player
 while they hold the item in the off hand.
+
+## Checks from other mods
+
+Mods can add checks through the [Addon API](Addon-API); they appear under the
+mod's own category in the Type menu and work like built-in checks. If that mod
+is removed later, the effect still loads: the check is UNKNOWN (it never
+matches, also not under NOT) and the node says the mod is not installed. Its
+settings are kept, so reinstalling the mod brings the check back.
 
 ## Hidden types
 

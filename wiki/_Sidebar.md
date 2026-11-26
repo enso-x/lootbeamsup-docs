@@ -19,3 +19,6 @@
 - [Debugging and Performance](Debugging-and-Performance)
 - [Compatibility](Compatibility)
 - [FAQ and Limits](FAQ-and-Limits)
+
+**For mod developers**
+- [Addon API](Addon-API)
