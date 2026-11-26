@@ -34,7 +34,7 @@ players may turn on.
 | Debugging and performance | Load meter, render timings, tips for many items | [Debugging and Performance](Debugging-and-Performance) |
 | Compatibility | Sodium, Iris and shader packs, Vulkan | [Compatibility](Compatibility) |
 | FAQ and limits | What is and is not possible; upgrading from 5.2 | [FAQ and Limits](FAQ-and-Limits) |
-| Addon API | Other mods add their own checks to Targets and Conditions | [Addon API](Addon-API) |
+| Addon API | Other mods add their own checks to Targets and Conditions, and beam colors for their items | [Addon API](Addon-API) |
 
 ## How it works in one paragraph
 

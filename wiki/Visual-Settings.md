@@ -79,6 +79,7 @@ Driver inputs in JSON: `time` (with `mode`: `once` / `loop` / `ping_pong`, and `
 |---|---|---|---|
 | **Render Loot Beam** | on | – | Draws the beam. In a graph this follows the Beam wire into Effect Output. |
 | **Beam Appearance** | Loot beam | Loot beam, Droplight, Animated effect | Visual style. **Animated effect** uses an asset from the VFX graph (see [VFX Graph and Particle Scripts](VFX-Graph-and-Particle-Scripts)) chosen in **Animated Effect**. |
+| **Use Mod Color** | on | – | Tints the beam with the colour another mod gives its items through the [Addon API](Addon-API) (wins over name and rarity). |
 | **Use Name Color** | on | – | Tints the beam with the item's custom name colour (wins over rarity). |
 | **Use Rarity Color** | on | – | Tints the beam with the item's rarity colour. |
 | **Render Static Color** | off | – | Always uses **Beam Color** instead of name or rarity colour. |

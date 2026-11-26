@@ -2,15 +2,20 @@
 
 *For mod developers. Requires LootBeamsUp 5.5.0 or newer.*
 
-Your mod can add its own checks to **Targets** and **Conditions**. Each check reads
-one value from an item stack (a rarity, a sharpening level, a "signed" flag). The
-mod does the rest: editor fields, comparison operators, validation, caching and
-the [Effect Debugger](Effect-Debugger).
+Your mod can integrate with LootBeamsUp in two ways:
 
-In the node's **Type** menu, your checks appear under your own category, after
-the built-in categories and a dotted rule. Hover the category (or press **→**)
-and its checks open in a submenu. Typing in the field searches them too, shown
-as `Smithery › Sharpening`.
+- **Effect conditions**: add your own checks to **Targets** and **Conditions**,
+  in your own groups and subgroups of the Type menu.
+- **Item colors**: give your items their beam color.
+
+Each check reads one value from an item stack (a rarity, a sharpening level, a
+"signed" flag). LootBeamsUp does the rest: editor fields, comparison operators,
+validation, caching and the [Effect Debugger](Effect-Debugger).
+
+In the node's **Type** menu your top-level group appears after the built-in
+categories and a dotted rule. Hover it (or press **→**) and it opens as a
+submenu; subgroups open further submenus. Typing in the field searches
+everything, with results such as `Modifiers › Sharpness`.
 
 ## Add the dependency
 
@@ -23,19 +28,18 @@ repositories {
     maven { url 'https://enso-x.github.io/maven/' }
 }
 dependencies {
-    compileOnly 'com.ensox:lootbeamsup-api:1.0.0'
+    compileOnly 'com.ensox:lootbeamsup-api:2.0.0'
 }
 ```
 
 - Use `compileOnly` and **do not bundle** the API: LootBeamsUp ships the classes.
 - Make LootBeamsUp an optional dependency of your mod, and call the API only
   when LootBeamsUp is loaded.
+- Register from your **client** initialisation. The order of mod loading does
+  not matter: registrations are kept by the API, and LootBeamsUp recompiles its
+  effects when new checks arrive.
 
-## Register your checks
-
-Call the API from your **client** initialisation. The order of mod loading does
-not matter: registrations are kept by the API, and LootBeamsUp recompiles its
-effects when new checks arrive.
+## Effect conditions
 
 ```java
 // In your client init:
@@ -44,35 +48,44 @@ if (isModLoaded("lootbeamsup")) SmitheryLootBeams.register();
 // A separate class, so the API classes are only touched when LootBeamsUp is present:
 final class SmitheryLootBeams {
     static void register() {
-        LootBeamsApi.category("smithery", "smithery.lootbeams.category")
-            .ordered("rarity", "smithery.lootbeams.rarity",
+        var smithery = LootBeamsApi.effectConditions().group("smithery", "smithery.lootbeams.category");
+        smithery.ordered("rarity", "smithery.lootbeams.rarity",
                 List.of("crude", "fine", "masterwork", "legendary"),
                 (ItemStack stack) -> SmitheryData.rarity(stack))
             .valueTitles("rarity", value -> "smithery.rarity." + value)
-            .number("sharpening", "smithery.lootbeams.sharpening", 0, 15,
-                (ItemStack stack) -> SmitheryData.sharpening(stack))
-            .flag("signed", "smithery.lootbeams.signed",
-                (ItemStack stack) -> SmitheryData.isSigned(stack));
+            .flag("signed", "smithery.lootbeams.signed", (ItemStack stack) -> SmitheryData.isSigned(stack));
+
+        var modifiers = smithery.group("modifiers", "smithery.lootbeams.modifiers");
+        modifiers.number("sharpness", "smithery.modifier.sharpness", 0, 5,
+            (ItemStack stack) -> SmitheryData.level(stack, "sharpness"));
+        modifiers.number("haste", "smithery.modifier.haste", 0, 3,
+            (ItemStack stack) -> SmitheryData.level(stack, "haste"));
     }
 }
 ```
+
+- `effectConditions().group(id, titleKey)` creates your top-level group (use
+  your mod id). `group.group(id, titleKey)` creates a subgroup. Calling either
+  again with the same id returns the same group.
+- In a submenu, subgroups come first, then a dotted rule, then the group's own
+  checks.
 
 | Method | Your function returns | The editor offers |
 |---|---|---|
 | `ordered(id, titleKey, values, fn)` | one of `values` (listed lowest first, 1–256) | equal, not equal, below, at most, above, at least, ordered by `values` |
 | `number(id, titleKey, min, max, fn)` | a number | the same six operators; thresholds from `min` to `max` |
 | `flag(id, titleKey, fn)` | `true` / `false` | yes / no |
-| `valueTitles(id, keyFn)` | translation keys for the values of an `ordered` check | — |
+| `valueTitles(id, keyFn)` | translation keys for the values of an `ordered` check in this group | — |
 
 Rules:
 
-- Ids use `a-z 0-9 _ . -` (up to 64 characters). Use your mod id as the
-  category id; `minecraft` and `lootbeamsup` are reserved. Registering the same
-  check twice throws an exception.
+- Ids use `a-z 0-9 _ . -` (up to 64 characters); top-level ids `minecraft` and
+  `lootbeamsup` are reserved. A check id must be unique within your top-level
+  group, across all its subgroups; registering it twice throws an exception.
 - Titles are translation keys in **your** mod's language files.
 - Write the stack type in the lambda: `(ItemStack stack) -> ...`. The API does
   not mention Minecraft classes, so it does not depend on mappings.
-- `LootBeamsApi.VERSION` (now `1`) grows when the API gains features.
+- `LootBeamsApi.VERSION` (now `2`) grows when the API gains features.
 
 ### What your functions must do
 
@@ -85,29 +98,54 @@ Rules:
   Debugger shows the reason. An `ordered` value that is not in your list
   matches nothing.
 
+## Item colors
+
+```java
+LootBeamsApi.itemColors().register("smithery",
+    (ItemStack stack) -> SmitheryData.rarityColor(stack));   // 0xRRGGBB, or null for "no opinion"
+```
+
+- Your color is used after what the player set explicitly (a fixed beam color,
+  color overrides, a color stored on the item) and before the item's name and
+  rarity colors.
+- If several mods give a color, the first registered one that returns a color
+  wins. A provider that throws counts as "no color".
+- Players can turn mod colors off with **Use Mod Color** in the beam settings.
+- The provider may run every frame: keep it cheap.
+
 ## Without a compile dependency (reflection)
 
 A compat layer can register through reflection and never reference the API at
-compile time. Look the methods up on the public interface `ConditionCategory`
-(not on the returned object's class) and pass `java.util.function` lambdas:
+compile time. Look the methods up on the public interfaces (`EffectConditions`,
+`ConditionGroup`, `ItemColors`), not on the returned objects' classes, and pass
+`java.util.function` lambdas:
 
 ```java
 Class<?> api = Class.forName("com.ensox.lootbeamsup.api.LootBeamsApi");
-Class<?> categoryType = Class.forName("com.ensox.lootbeamsup.api.ConditionCategory");
-Object category = api.getMethod("category", String.class, String.class)
-    .invoke(null, "smithery", "smithery.lootbeams.category");
-categoryType.getMethod("number", String.class, String.class,
-        double.class, double.class, ToDoubleFunction.class)
-    .invoke(category, "sharpening", "smithery.lootbeams.sharpening", 0, 15,
-        (ToDoubleFunction<Object>) stack -> SmitheryData.sharpening((ItemStack) stack));
+Class<?> conditions = Class.forName("com.ensox.lootbeamsup.api.EffectConditions");
+Class<?> group = Class.forName("com.ensox.lootbeamsup.api.ConditionGroup");
+
+Object smithery = conditions.getMethod("group", String.class, String.class)
+    .invoke(api.getMethod("effectConditions").invoke(null), "smithery", "smithery.lootbeams.category");
+Object modifiers = group.getMethod("group", String.class, String.class)
+    .invoke(smithery, "modifiers", "smithery.lootbeams.modifiers");
+group.getMethod("number", String.class, String.class, double.class, double.class, ToDoubleFunction.class)
+    .invoke(modifiers, "sharpness", "smithery.modifier.sharpness", 0, 5,
+        (ToDoubleFunction<Object>) stack -> SmitheryData.level((ItemStack) stack, "sharpness"));
+
+Class.forName("com.ensox.lootbeamsup.api.ItemColors").getMethod("register", String.class, Function.class)
+    .invoke(api.getMethod("itemColors").invoke(null), "smithery",
+        (Function<Object, Integer>) stack -> SmitheryData.rarityColor((ItemStack) stack));
 ```
 
 ## How checks are saved
 
-An effect file stores your check as `"<category>:<check>"`:
+An effect file stores your check as `"<top-level group>:<check>"`, without its
+subgroups, so you can move checks between subgroups without breaking saved
+effects:
 
 ```json
-{ "type": "smithery:sharpening", "operator": "gte", "value": 5 }
+{ "type": "smithery:sharpness", "operator": "gte", "value": 3 }
 ```
 
 If a player removes your mod, effects that use your checks still load. The
