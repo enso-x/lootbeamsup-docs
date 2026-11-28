@@ -2,11 +2,13 @@
 
 *For mod developers. Requires LootBeamsUp 5.5.0 or newer.*
 
-Your mod can integrate with LootBeamsUp in two ways:
+Your mod can integrate with LootBeamsUp in three ways:
 
 - **Effect conditions**: add your own checks to **Targets** and **Conditions**,
   in your own groups and subgroups of the Type menu.
 - **Item colors**: give your items their beam color.
+- **Rarity labels**: name your own rarities on nametags and tooltips
+  (API version 3).
 
 Each check reads one value from an item stack (a rarity, a sharpening level, a
 "signed" flag). LootBeamsUp does the rest: editor fields, comparison operators,
@@ -28,7 +30,7 @@ repositories {
     maven { url 'https://enso-x.github.io/maven/' }
 }
 dependencies {
-    compileOnly 'com.ensox:lootbeamsup-api:2.0.0'
+    compileOnly 'com.ensox:lootbeamsup-api:3.0.0'
 }
 ```
 
@@ -85,7 +87,7 @@ Rules:
 - Titles are translation keys in **your** mod's language files.
 - Write the stack type in the lambda: `(ItemStack stack) -> ...`. The API does
   not mention Minecraft classes, so it does not depend on mappings.
-- `LootBeamsApi.VERSION` (now `2`) grows when the API gains features.
+- `LootBeamsApi.VERSION` (now `3`) grows when the API gains features.
 
 ### What your functions must do
 
@@ -113,11 +115,33 @@ LootBeamsApi.itemColors().register("smithery",
 - Players can turn mod colors off with **Use Mod Color** in the beam settings.
 - The provider may run every frame: keep it cheap.
 
+## Rarity labels
+
+*API version 3.*
+
+```java
+LootBeamsApi.rarityLabels().register("smithery",
+    (ItemStack stack) -> SmitheryData.rarityKey(stack));   // a translation key, plain text, or null
+```
+
+- Vanilla has four rarities and tops out at Epic, so without a label a
+  Legendary item of your mod reads "Epic" on the rarity line of nametags and
+  tooltips.
+- Your label is used after an item group label the player made and before the
+  vanilla rarity. It is translated when the player's language has the key and
+  shown as text otherwise. Its color is the line's usual one (the beam color).
+- If several mods give a label, the first registered one that returns a
+  non-empty label wins. A provider that throws counts as "no label".
+- The provider may run every frame: keep it cheap.
+- Older LootBeamsUp builds do not have it: check `LootBeamsApi.VERSION >= 3`
+  first (through reflection, look up `rarityLabels` and skip it when the method
+  is missing).
+
 ## Without a compile dependency (reflection)
 
 A compat layer can register through reflection and never reference the API at
 compile time. Look the methods up on the public interfaces (`EffectConditions`,
-`ConditionGroup`, `ItemColors`), not on the returned objects' classes, and pass
+`ConditionGroup`, `ItemColors`, `RarityLabels`), not on the returned objects' classes, and pass
 `java.util.function` lambdas:
 
 ```java
@@ -136,6 +160,11 @@ group.getMethod("number", String.class, String.class, double.class, double.class
 Class.forName("com.ensox.lootbeamsup.api.ItemColors").getMethod("register", String.class, Function.class)
     .invoke(api.getMethod("itemColors").invoke(null), "smithery",
         (Function<Object, Integer>) stack -> SmitheryData.rarityColor((ItemStack) stack));
+
+if (api.getField("VERSION").getInt(null) >= 3)
+    Class.forName("com.ensox.lootbeamsup.api.RarityLabels").getMethod("register", String.class, Function.class)
+        .invoke(api.getMethod("rarityLabels").invoke(null), "smithery",
+            (Function<Object, String>) stack -> SmitheryData.rarityKey((ItemStack) stack));
 ```
 
 ## How checks are saved
