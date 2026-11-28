@@ -7,8 +7,8 @@ Your mod can integrate with LootBeamsUp in three ways:
 - **Effect conditions**: add your own checks to **Targets** and **Conditions**,
   in your own groups and subgroups of the Type menu.
 - **Item colors**: give your items their beam color.
-- **Rarity labels**: name your own rarities on nametags and tooltips
-  (API version 3).
+- **Rarities**: your own rarities, with a name and a color, shown on
+  nametags and tooltips and used for the beam color.
 
 Each check reads one value from an item stack (a rarity, a sharpening level, a
 "signed" flag). LootBeamsUp does the rest: editor fields, comparison operators,
@@ -30,7 +30,7 @@ repositories {
     maven { url 'https://enso-x.github.io/maven/' }
 }
 dependencies {
-    compileOnly 'com.ensox:lootbeamsup-api:3.0.0'
+    compileOnly 'com.ensox:lootbeamsup-api:1.0.0'
 }
 ```
 
@@ -87,7 +87,8 @@ Rules:
 - Titles are translation keys in **your** mod's language files.
 - Write the stack type in the lambda: `(ItemStack stack) -> ...`. The API does
   not mention Minecraft classes, so it does not depend on mappings.
-- `LootBeamsApi.VERSION` (now `3`) grows when the API gains features.
+- `LootBeamsApi.VERSION` (now `1`) grows when the API gains features; check
+  it before calling methods newer than the version you need.
 
 ### What your functions must do
 
@@ -104,7 +105,7 @@ Rules:
 
 ```java
 LootBeamsApi.itemColors().register("smithery",
-    (ItemStack stack) -> SmitheryData.rarityColor(stack));   // 0xRRGGBB, or null for "no opinion"
+    (ItemStack stack) -> SmitheryData.metalColor(stack));   // 0xRRGGBB, or null for "no opinion"
 ```
 
 - Your color is used after what the player set explicitly (a fixed beam color,
@@ -114,34 +115,44 @@ LootBeamsApi.itemColors().register("smithery",
   wins. A provider that throws counts as "no color".
 - Players can turn mod colors off with **Use Mod Color** in the beam settings.
 - The provider may run every frame: keep it cheap.
+- If your items' color *is* their rarity, give it through **Rarities** instead:
+  item colors win over a name the player colored, rarity colors do not.
 
-## Rarity labels
-
-*API version 3.*
+## Rarities
 
 ```java
-LootBeamsApi.rarityLabels().register("smithery",
-    (ItemStack stack) -> SmitheryData.rarityKey(stack));   // a translation key, plain text, or null
+LootBeamsApi.rarities().register("smithery",
+    (ItemStack stack) -> SmitheryData.rarityKey(stack),     // a translation key or text; null: none of yours
+    (ItemStack stack) -> SmitheryData.rarityColor(stack));  // 0xRRGGBB; null: the beam color
 ```
 
-- Vanilla has four rarities and tops out at Epic, so without a label a
-  Legendary item of your mod reads "Epic" on the rarity line of nametags and
-  tooltips.
-- Your label is used after an item group label the player made and before the
-  vanilla rarity. It is translated when the player's language has the key and
-  shown as text otherwise. Its color is the line's usual one (the beam color).
-- If several mods give a label, the first registered one that returns a
-  non-empty label wins. A provider that throws counts as "no label".
-- The provider may run every frame: keep it cheap.
-- Older LootBeamsUp builds do not have it: check `LootBeamsApi.VERSION >= 3`
-  first (through reflection, look up `rarityLabels` and skip it when the method
-  is missing).
+Vanilla has four rarities and tops out at Epic, so without this a Legendary
+item of your mod reads "Epic". A rarity you register is treated as the item's
+rarity:
+
+- **Name.** It replaces the vanilla rarity on the rarity line of nametags and
+  tooltips (an item group label the player made still comes first). It is
+  translated when the player's language has the key and shown as text
+  otherwise.
+- **Color.** The rarity line is drawn in it (white when the player chose white
+  rarities). The beam uses it where it would use the vanilla rarity color:
+  after the player's color settings, mod item colors and the item's name
+  color. So an item renamed with a colored name gets a beam in that color,
+  while its rarity line keeps the rarity's color.
+
+Rules:
+
+- If several mods give a rarity, the first registered one that returns a name
+  decides both the name and the color. The color function is asked only when
+  the name function returned a name.
+- A function that throws counts as `null`.
+- Both may run every frame: keep them cheap.
 
 ## Without a compile dependency (reflection)
 
 A compat layer can register through reflection and never reference the API at
 compile time. Look the methods up on the public interfaces (`EffectConditions`,
-`ConditionGroup`, `ItemColors`, `RarityLabels`), not on the returned objects' classes, and pass
+`ConditionGroup`, `ItemColors`, `Rarities`), not on the returned objects' classes, and pass
 `java.util.function` lambdas:
 
 ```java
@@ -159,12 +170,13 @@ group.getMethod("number", String.class, String.class, double.class, double.class
 
 Class.forName("com.ensox.lootbeamsup.api.ItemColors").getMethod("register", String.class, Function.class)
     .invoke(api.getMethod("itemColors").invoke(null), "smithery",
-        (Function<Object, Integer>) stack -> SmitheryData.rarityColor((ItemStack) stack));
+        (Function<Object, Integer>) stack -> SmitheryData.metalColor((ItemStack) stack));
 
-if (api.getField("VERSION").getInt(null) >= 3)
-    Class.forName("com.ensox.lootbeamsup.api.RarityLabels").getMethod("register", String.class, Function.class)
-        .invoke(api.getMethod("rarityLabels").invoke(null), "smithery",
-            (Function<Object, String>) stack -> SmitheryData.rarityKey((ItemStack) stack));
+Class.forName("com.ensox.lootbeamsup.api.Rarities")
+    .getMethod("register", String.class, Function.class, Function.class)
+    .invoke(api.getMethod("rarities").invoke(null), "smithery",
+        (Function<Object, String>) stack -> SmitheryData.rarityKey((ItemStack) stack),
+        (Function<Object, Integer>) stack -> SmitheryData.rarityColor((ItemStack) stack));
 ```
 
 ## How checks are saved
